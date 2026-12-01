@@ -10,7 +10,7 @@ import type {
   User,
   UserRole,
 } from './types/laundry';
-import { createSeedState } from './data/seedData';
+import { createSeedState } from './utils/seedData';
 import { THEME_KEY } from './utils/laundryStore';
 import { calculateOrderTotal } from './utils/industrialMath';
 import {

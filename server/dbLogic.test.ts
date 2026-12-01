@@ -8,7 +8,7 @@ import {
   validateRegistrationPayload,
   verifySessionToken,
 } from './dbLogic';
-import { createSeedState } from '../src/data/seedData';
+import { createSeedState } from '../src/utils/seedData';
 
 test('createSessionToken and verifySessionToken roundtrip valid payloads and reject tampering', () => {
   const token = createSessionToken({ id: 'usr-owner-1', role: 'owner' }, 60_000);

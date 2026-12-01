@@ -11,7 +11,7 @@ import {
   calculateProfitAndBep,
   scheduleProduction,
 } from './industrialMath';
-import { createSeedState } from '../data/seedData';
+import { createSeedState } from './seedData';
 
 test('calculateOrderTotal computes base price plus optional delivery fee', () => {
   assert.equal(calculateOrderTotal(8000, 5, false, 10000), 40000);

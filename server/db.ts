@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import bcrypt from 'bcryptjs';
 import mysql from 'mysql2/promise';
-import { createSeedState } from '../src/data/seedData';
+import { createSeedState } from '../src/utils/seedData';
 import { calculateOrderTotal } from '../src/utils/industrialMath';
 import type {
   AppState,
