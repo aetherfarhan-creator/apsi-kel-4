@@ -81,15 +81,13 @@ test('calculateParetoServices sorts revenue descending and classifies A/B/C', ()
   assert.equal(pareto[0].classification, 'A');
 });
 
-test('scheduleProduction orders jobs properly under SPT and EDD', () => {
+test('scheduleProduction orders jobs properly under FCFS and SPT', () => {
   const seed = createSeedState();
+  const fcfs = scheduleProduction(seed.orders, seed.services, 'FCFS');
+  assert.ok(fcfs.jobs.length > 0);
   const spt = scheduleProduction(seed.orders, seed.services, 'SPT');
   for (let i = 1; i < spt.jobs.length; i += 1) {
     assert.ok(spt.jobs[i].processingHours >= spt.jobs[i - 1].processingHours);
-  }
-  const edd = scheduleProduction(seed.orders, seed.services, 'EDD');
-  for (let i = 1; i < edd.jobs.length; i += 1) {
-    assert.ok(edd.jobs[i].dueInHours >= edd.jobs[i - 1].dueInHours);
   }
 });
 

@@ -562,7 +562,7 @@ export function calculateCostVariances(costs: OperationalCostConfig): CostVarian
   });
 }
 
-export type SchedulingRule = 'FCFS' | 'SPT' | 'EDD';
+export type SchedulingRule = 'FCFS' | 'SPT';
 
 export interface ScheduledJob {
   orderId: string;
@@ -611,10 +611,8 @@ export function scheduleProduction(
       (a, b) =>
         new Date(a.order.createdAt).getTime() - new Date(b.order.createdAt).getTime()
     );
-  } else if (rule === 'SPT') {
-    baseJobs.sort((a, b) => a.processingHours - b.processingHours);
   } else {
-    baseJobs.sort((a, b) => a.dueInHours - b.dueInHours);
+    baseJobs.sort((a, b) => a.processingHours - b.processingHours);
   }
 
   let clock = 0;
@@ -701,7 +699,7 @@ export function generateRecommendations(state: AppState): AutoRecommendation[] {
         area: 'Kapasitas',
         title: `Utilisasi ${cap.station} di zona waspada (${cap.utilizationPct}%)`,
         detail: `Masih aman namun ruang cadangan tinggal ${(100 - cap.utilizationPct).toFixed(1)}%.`,
-        action: 'Terapkan penjadwalan SPT/EDD pada jam puncak agar tidak terjadi bottleneck.',
+        action: 'Terapkan penjadwalan FCFS atau SPT pada jam puncak agar tidak terjadi bottleneck.',
       });
     }
   }
@@ -724,7 +722,7 @@ export function generateRecommendations(state: AppState): AutoRecommendation[] {
       area: 'Ketepatan Waktu',
       title: `Tingkat keterlambatan pesanan ${perf.lateOrderRatePct}%`,
       detail: 'Melebihi target operasional maksimal 15%.',
-      action: 'Aktifkan aturan prioritas EDD (Earliest Due Date) di stasiun setrika dan packing.',
+      action: 'Aktifkan aturan prioritas SPT (Shortest Processing Time) di stasiun setrika dan packing.',
     });
   }
 

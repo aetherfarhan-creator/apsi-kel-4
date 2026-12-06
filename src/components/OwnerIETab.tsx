@@ -41,7 +41,7 @@ export function OwnerIETab({
   const [ieFilter, setIeFilter] = useState<IESection>('semua');
   const [maWindow, setMaWindow] = useState(3);
   const [alpha, setAlpha] = useState(0.35);
-  const [schedulingRule, setSchedulingRule] = useState<SchedulingRule>('EDD');
+  const [schedulingRule, setSchedulingRule] = useState<SchedulingRule>('SPT');
 
   const inventory = useMemo(
     () => calculateInventoryMetrics(state.materials, state.settings.serviceLevelZ),
@@ -856,13 +856,13 @@ export function OwnerIETab({
         </div>
       )}
 
-      {/* 9. Penjadwalan Produksi (FCFS / SPT / EDD) */}
+      {/* 9. Penjadwalan Produksi (FCFS / SPT) */}
       {show('penjadwalan') && (
         <div className="surface-card rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                09. Penjadwalan Produksi Pesanan Aktif (FCFS / SPT / EDD)
+                09. Penjadwalan Produksi Pesanan Aktif (FCFS / SPT)
               </h3>
               <p className="font-mono-num mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Rata-rata Flow Time: {schedule.avgFlowTimeHours} jam · Rata-rata Tardiness:{' '}
@@ -871,7 +871,7 @@ export function OwnerIETab({
             </div>
 
             <div className="flex items-center gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
-              {(['FCFS', 'SPT', 'EDD'] as const).map((r) => (
+              {(['FCFS', 'SPT'] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
